@@ -1,0 +1,160 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Todo API Lambda Functions
+
+Globals:
+  Function:
+    Runtime: nodejs18.x
+    Timeout: 30
+    MemorySize: 256
+
+Resources:
+  # ============================================
+  # SYNCHRONOUS FUNCTIONS
+  # ============================================
+
+  GetAllTodosFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: GetAllTodosFunction
+      Handler: handlers.getAllTodos
+      CodeUri: dist/sync/
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2020
+        EntryPoints:
+          - handlers.ts
+
+  CreateTodoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: CreateTodoFunction
+      Handler: handlers.createTodo
+      CodeUri: dist/sync/
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2020
+        EntryPoints:
+          - handlers.ts
+
+  GetTodoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: GetTodoFunction
+      Handler: handlers.getTodo
+      CodeUri: dist/sync/
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2020
+        EntryPoints:
+          - handlers.ts
+
+  UpdateTodoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: UpdateTodoFunction
+      Handler: handlers.updateTodo
+      CodeUri: dist/sync/
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2020
+        EntryPoints:
+          - handlers.ts
+
+  # ============================================
+  # STREAMING FUNCTIONS
+  # ============================================
+
+  StreamAllTodosFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: StreamAllTodosFunction
+      Handler: handlers.streamAllTodos
+      CodeUri: dist/streaming/
+      FunctionUrlConfig:
+        AuthType: NONE
+        InvokeMode: RESPONSE_STREAM
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2020
+        EntryPoints:
+          - handlers.ts
+
+  StreamCreateTodoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: StreamCreateTodoFunction
+      Handler: handlers.streamCreateTodo
+      CodeUri: dist/streaming/
+      FunctionUrlConfig:
+        AuthType: NONE
+        InvokeMode: RESPONSE_STREAM
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2020
+        EntryPoints:
+          - handlers.ts
+
+  StreamGetTodoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: StreamGetTodoFunction
+      Handler: handlers.streamGetTodo
+      CodeUri: dist/streaming/
+      FunctionUrlConfig:
+        AuthType: NONE
+        InvokeMode: RESPONSE_STREAM
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2020
+        EntryPoints:
+          - handlers.ts
+
+  StreamUpdateTodoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: StreamUpdateTodoFunction
+      Handler: handlers.streamUpdateTodo
+      CodeUri: dist/streaming/
+      FunctionUrlConfig:
+        AuthType: NONE
+        InvokeMode: RESPONSE_STREAM
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2020
+        EntryPoints:
+          - handlers.ts
+
+Outputs:
+  GetAllTodosFunctionArn:
+    Value: !GetAtt GetAllTodosFunction.Arn
+  CreateTodoFunctionArn:
+    Value: !GetAtt CreateTodoFunction.Arn
+  GetTodoFunctionArn:
+    Value: !GetAtt GetTodoFunction.Arn
+  UpdateTodoFunctionArn:
+    Value: !GetAtt UpdateTodoFunction.Arn
+  StreamAllTodosFunctionUrl:
+    Value: !GetAtt StreamAllTodosFunctionUrl.FunctionUrl
+  StreamCreateTodoFunctionUrl:
+    Value: !GetAtt StreamCreateTodoFunctionUrl.FunctionUrl
+  StreamGetTodoFunctionUrl:
+    Value: !GetAtt StreamGetTodoFunctionUrl.FunctionUrl
+  StreamUpdateTodoFunctionUrl:
+    Value: !GetAtt StreamUpdateTodoFunctionUrl.FunctionUrl
