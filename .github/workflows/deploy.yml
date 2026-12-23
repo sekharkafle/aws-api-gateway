@@ -25,10 +25,13 @@ jobs:
           node-version: '20'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       - name: Build
         run: npm run build -- --base-href /aws-api-gateway/
+
+      - name: List build output
+        run: ls -la dist/todo-app/browser/
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
